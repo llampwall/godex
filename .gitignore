@@ -26,3 +26,5 @@ coverage/
 
 # worktrees
 .worktrees/
+docs/sys/lookup.json
+.chinvex-status.json
