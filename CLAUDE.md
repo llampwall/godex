@@ -79,3 +79,6 @@ Institutional knowledge is maintained in `docs/memory/` (updated via `/update-me
 **After completing work:**
 - Run `/update-memory` to analyze commits and update memory files
 - Memory files are maintained by the update-memory skill, not manually
+
+
+Before searching for files with Glob/Grep, check docs/sys/lookup.json — a concept-to-files index. If your search term matches a key, you already know which files to read.
