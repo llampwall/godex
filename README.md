@@ -1,6 +1,18 @@
 # godex
 
-Use Codex CLI on a Windows host from your phone (via Tailscale) with a minimal web UI.
+**Drive the Codex CLI on your desktop from your phone.** godex puts a mobile web client in front of the Codex agent running on a Windows host, so a coding session you started at your desk keeps going from the couch, the car, or anywhere Tailscale reaches.
+
+Codex is a terminal tool. That is fine until the useful moment is the one where you are not at the terminal: a long run finishing, a test failing, an idea worth queuing before you forget it. godex closes that gap without exposing anything to the public internet. The host stays on your tailnet, every request carries a bearer token, and the phone is a thin client over the same agent process you already trust.
+
+What makes it more than a chat box:
+
+- **Live run streaming.** Agent output arrives over SSE while it happens, with reconnect handling built for flaky mobile links and Caddy tuned to stop buffering the stream.
+- **Real phone ergonomics.** Installable PWA with an offline shell, voice dictation on message inputs, and an Android share target so you can share a URL or a snippet straight into a draft.
+- **Workspaces, not just conversations.** Each repo is a profile with its own test command, notification policy, and default thread, plus git status/diff and test runs on demand from the phone.
+- **Repo bootstrap from the couch.** `POST /workspaces/bootstrap` scaffolds a new repo from a template, or asks Codex to pick one from a plain-English description.
+- **Restartable by design.** The server runs under PM2 and can rebuild and restart itself from a button in the UI, so shipping a change to godex does not mean walking back to the desk.
+
+Built as a pnpm monorepo: a Fastify server that proxies the Codex app-server, a Vite PWA, and a shared TypeScript types package.
 
 ## Setup
 
